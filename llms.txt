@@ -1,0 +1,27 @@
+# rust-safe-refactor
+
+> Portable AI agent skill for restructuring working Rust crates and workspaces while preserving behaviour and public compatibility, using characterization tests, small reversible steps, hazard audits, and Cargo gates.
+
+Repository: https://github.com/Innerdialogue/rust-safe-refactor
+
+All links below are relative to the repository root, so this index works offline, in forks, and on GitHub.
+
+## Primary Skill
+
+- [SKILL.md](SKILL.md): Core workflow: define the preservation boundary, add characterization/contract tests, plan small reversible steps, audit Rust hazards, execute incrementally with rollback triggers, and deliver a final bracketed proof.
+
+## References
+
+- [rust-refactor-hazards.md](references/rust-refactor-hazards.md): Catalogue of nine Rust-specific refactor hazards (semver, orphan rules, lifetimes, `Send`/`Sync`, `#[non_exhaustive]`, visibility, `Drop` order, `unsafe`, features/macros).
+- [characterization-and-contracts.md](references/characterization-and-contracts.md): Zero-dependency patterns for characterization tests, compile-time trait assertions, and drop-order contracts.
+- [rollback-and-step-checklist.md](references/rollback-and-step-checklist.md): Atomic step discipline and explicit stop/rollback triggers.
+
+## Verification & Metadata
+
+- [README.md](README.md): Usage, install steps, prerequisites, fixture commands, CI, tested hosts, attribution, and licence.
+- [fixtures/verify.sh](fixtures/verify.sh): Verification runner for the fixture crate pairs, including contract-test parity, expected-fail checks, Clippy, and rustfmt checks.
+- [fixtures/README.md](fixtures/README.md): Individual fixture crates and the scenario each one illustrates.
+- [.github/workflows/ci.yml](.github/workflows/ci.yml): Read-only CI (`contents: read`) validating `SKILL.md` frontmatter and running `fixtures/verify.sh`.
+- [AGENTS.md](AGENTS.md): Instructions for coding agents editing this repository.
+- [LICENSE](LICENSE): Apache License, Version 2.0.
+- [NOTICE](NOTICE): Apache-2.0 attribution notice, including the upstream Caveman attribution.

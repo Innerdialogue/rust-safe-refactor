@@ -1,5 +1,7 @@
 # rust-safe-refactor
 
+[![CI](https://github.com/Innerdialogue/rust-safe-refactor/actions/workflows/ci.yml/badge.svg)](https://github.com/Innerdialogue/rust-safe-refactor/actions/workflows/ci.yml)
+
 A portable AI agent skill (`SKILL.md`) for restructuring working Rust crates and workspaces (extracting modules, consolidating code, moving ownership boundaries, reorganising internal types) while **preserving observable behaviour and public compatibility**. It defines the preservation boundary first, adds characterization and contract tests before moving code, plans small reversible steps, audits Rust-specific refactor hazards (public API/semver, trait coherence, lifetimes, `Send`/`Sync` auto-traits, `#[non_exhaustive]`, visibility, `Drop` order, `unsafe` invariants, feature gates and macros), and brackets every step with fresh Cargo verification.
 
 ## When to use this skill
